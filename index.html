@@ -1,41 +1,168 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Мой первый сайт</title>
-
-    <style>
-        body {
-            background: #10101c;
-            color: white;
-            font-family: Arial;
-            text-align: center;
-            padding: 60px 15px;
-        }
-
-        h1 {
-            color: #a78bfa;
-        }
-
-        button {
-            background: #8b5cf6;
-            color: white;
-            padding: 15px 25px;
-            border: none;
-            border-radius: 12px;
-            font-size: 18px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FOOD HOUSE — Меню</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#111318;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#20242d;
+ text-align:center;
+ padding:25px;
+ border-bottom:3px solid #ff982e;
+}
+header h1{color:#ff982e;font-size:32px}
+header p{color:#bbb}
+h2{text-align:center;color:#ffad45}
+.menu{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:14px;
+ padding:15px;
+ max-width:900px;
+ margin:auto;
+}
+.card{
+ background:#20242d;
+ padding:15px;
+ border-radius:16px;
+ text-align:center;
+ border:1px solid #383d49;
+}
+.emoji{font-size:48px}
+.price{
+ color:#ffad45;
+ font-size:19px;
+ font-weight:bold;
+}
+button{
+ background:#ff982e;
+ color:#171717;
+ border:0;
+ border-radius:10px;
+ padding:12px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.card button{width:100%}
+#cart{
+ background:#20242d;
+ margin:15px;
+ padding:20px;
+ border-radius:16px;
+ text-align:center;
+}
+#items{text-align:left}
+footer{text-align:center;color:#aaa;padding:25px}
+</style>
 </head>
 <body>
 
-    <h1>🚀 Мой первый сайт</h1>
-    <p>Добро пожаловать на мой сайт!</p>
+<header>
+<h1>🍔 FOOD HOUSE</h1>
+<p>Вкусно. Быстро. Недорого!</p>
+</header>
 
-    <button onclick="alert('Ура! Сайт работает!')">
-        Нажми меня
-    </button>
+<h2>🍕 ЕДА</h2>
+<div class="menu" id="food"></div>
 
+<h2>🥤 НАПИТКИ</h2>
+<div class="menu" id="drinks"></div>
+
+<h2>🥔 ЧИПСЫ</h2>
+<div class="menu" id="chips"></div>
+
+<h2>🍬 МАРМЕЛАД</h2>
+<div class="menu" id="sweets"></div>
+
+<div id="cart">
+<h2>🛒 МОЯ КОРЗИНА</h2>
+<div id="items">Корзина пустая</div>
+<h3 id="total">Итого: 0 сум</h3>
+<button onclick="clearCart()">Очистить корзину</button>
+</div>
+
+<footer>© 2026 FOOD HOUSE</footer>
+
+<script>
+const products=[
+["food","Лаваш",25000,"🌯"],
+["food","Хот-дог",15000,"🌭"],
+["food","Пицца пепперони + кола",100000,"🍕"],
+["food","Чизбургер",35000,"🍔"],
+["food","Картошка фри",18000,"🍟"],
+["food","Наггетсы",25000,"🍗"],
+
+["drinks","Coca-Cola",12000,"🥤"],
+["drinks","Fanta",12000,"🍊"],
+["drinks","Sprite",12000,"🥤"],
+["drinks","Холодный чай",10000,"🧋"],
+["drinks","Вода",5000,"💧"],
+
+["chips","Lay's",18000,"🥔"],
+["chips","Pringles",30000,"🥔"],
+["chips","Doritos",20000,"🌮"],
+["chips","Cheetos",18000,"🧀"],
+
+["sweets","Мишки",15000,"🐻"],
+["sweets","Червячки",15000,"🐛"],
+["sweets","Кислые ленты",17000,"🍬"],
+["sweets","Фруктовый мармелад",15000,"🍓"]
+];
+
+let cart=[];
+
+products.forEach((p,i)=>{
+ const card=document.createElement("div");
+ card.className="card";
+ const emoji=document.createElement("div");
+ emoji.className="emoji";
+ emoji.textContent=p[3];
+ const name=document.createElement("h3");
+ name.textContent=p[1];
+ const price=document.createElement("p");
+ price.className="price";
+ price.textContent=p[2].toLocaleString("ru-RU")+" сум";
+ const btn=document.createElement("button");
+ btn.textContent="Добавить +";
+ btn.onclick=()=>add(i);
+ card.append(emoji,name,price,btn);
+ document.getElementById(p[0]).append(card);
+});
+
+function add(i){
+ cart.push(products[i]);
+ update();
+}
+function update(){
+ const items=document.getElementById("items");
+ items.replaceChildren();
+ if(cart.length===0){
+  items.textContent="Корзина пустая";
+ }else{
+  const counts={};
+  cart.forEach(p=>counts[p[1]]=(counts[p[1]]||0)+1);
+  Object.entries(counts).forEach(([name,count])=>{
+   const line=document.createElement("p");
+   line.textContent=name+" × "+count;
+   items.append(line);
+  });
+ }
+ const total=cart.reduce((s,p)=>s+p[2],0);
+ document.getElementById("total").textContent=
+ "Итого: "+total.toLocaleString("ru-RU")+" сум";
+}
+function clearCart(){
+ cart=[];
+ update();
+}
+</script>
 </body>
 </html>
